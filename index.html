@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Full‑Stack & Costume Designer</title>
+  <meta name="description" content="Personal landing page — fullstack developer in training, WordPress & Google Web, plus costume & accessories business." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1115;
+      --card:#0b0d0f;
+      --muted:#9aa0a6;
+      --glass: rgba(255,255,255,0.04);
+      --accent: linear-gradient(90deg,#7c3aed,#06b6d4);
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:radial-gradient(800px 400px at 10% 10%, rgba(124,58,237,0.08), transparent), radial-gradient(600px 300px at 90% 90%, rgba(6,182,212,0.04), transparent),var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+      display:flex;justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--maxw);}
+
+    /* Header */
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;
+      gap:16px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .brand h1{font-size:14px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    /* Language & Theme */
+    .controls{display:flex;gap:10px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:inherit;cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#041023;border:0}
+
+    /* Hero */
+    .hero{display:flex;gap:28px;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero-left{flex:1}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px;color:var(--muted);margin-bottom:14px}
+    h2{margin:6px 0 10px;font-size:28px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .cta{display:flex;gap:12px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Right preview */
+    .preview{width:360px;min-width:260px;border-radius:12px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .preview .meta{font-size:12px;color:var(--muted);margin-bottom:10px}
+    .preview .snapshot{height:180px;border-radius:8px;background:linear-gradient(135deg,#071025,#07101a);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    /* Sections */
+    section{margin-top:26px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card-big{padding:18px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.03)}
+
+    /* Services & Fashion */
+    .service{display:flex;gap:12px;align-items:center}
+    .icon{width:46px;height:46px;border-radius:8px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Skills */
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .skill{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600}
+
+    /* Projects */
+    .projects{display:flex;gap:12px;overflow:auto;padding-bottom:8px}
+    .project{min-width:260px;padding:14px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid rgba(255,255,255,0.03)}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+
+    footer{margin-top:26px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+
+    /* small screens */
+    @media (max-width:880px){
+      .hero{flex-direction:column}
+      .preview{width:100%}
+      .grid{grid-template-columns:repeat(1,1fr)}
+      .projects{overflow:auto}
+    }
+
+    /* micro-animations */
+    .fade-up{transform:translateY(8px);opacity:0;transition:all 520ms cubic-bezier(.2,.9,.3,1)}
+    .fade-up.inview{transform:none;opacity:1}
+    .glow{background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    /* language pill */
+    .lang-switch{display:flex;gap:6px}
+    .lang-switch button{padding:6px 8px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+    .lang-switch button.active{color:white;background:rgba(255,255,255,0.04)}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    a.inline{color:inherit;text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo">YN</div>
+        <div>
+          <h1 id="brand-name">Your Name</h1>
+          <p id="brand-role">Full‑Stack Developer • Costume Designer</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="lang-switch" role="tablist" aria-label="Language switch">
+          <button id="btn-en" class="active" data-lang="en">EN</button>
+          <button id="btn-id" data-lang="id">ID</button>
+        </div>
+        <button class="btn" id="btn-resume">Resume</button>
+        <button class="btn primary" id="btn-contact">Contact</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero fade-up" data-i=1>
+        <div class="hero-left">
+          <div class="eyebrow" id="eyebrow">Hi, I build delightful web experiences</div>
+          <h2 id="headline"><span class="glow">Your Name</span> — aspiring full‑stack developer & costume entrepreneur</h2>
+          <p class="lead" id="hero-desc">I create fast, accessible websites (WordPress & Google Web), and I run a small fashion business selling costumes and accessories. I'm currently learning modern full‑stack development.</p>
+
+          <div class="cta" style="margin-top:10px">
+            <button class="btn primary" id="hire">Hire / Collaborate</button>
+            <button class="btn" id="open-projects">See projects</button>
+          </div>
+
+          <div style="margin-top:18px" class="card">
+            <strong id="stat-title">Available for freelance & part‑time work</strong>
+            <div style="font-size:13px;color:var(--muted);margin-top:8px" id="stat-desc">Specializing in WordPress builds, Google Web Designer pages, and bespoke costume orders.</div>
+          </div>
+        </div>
+
+        <aside class="preview">
+          <div class="meta" id="preview-meta">Quick profile</div>
+          <div class="snapshot" id="snapshot">Website preview</div>
+          <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+            <div class="card" style="flex:1;text-align:center">Skills<br><strong id="skill-count">6</strong></div>
+            <div class="card" style="width:120px;text-align:center">Projects<br><strong id="proj-count">4</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="grid">
+        <div class="card-big fade-up" data-i=2>
+          <h3 id="about-title">About me</h3>
+          <p id="about-desc">I'm learning full‑stack development — focusing on JavaScript, Node, and modern front‑end frameworks. I build WordPress sites, create Google Web pages, and run a small costume business producing high‑quality costumes & accessories.</p>
+          <div style="margin-top:12px" class="skills" id="skills-list">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">WordPress</div>
+            <div class="skill">UI/UX</div>
+            <div class="skill">Tailoring</div>
+          </div>
+        </div>
+
+        <div class="card-big fade-up" data-i=3>
+          <h3 id="services-title">Services</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+            <div class="service">
+              <div class="icon">W</div>
+              <div>
+                <strong id="svc1-title">WordPress Development</strong>
+                <div class="muted" id="svc1-desc">Custom themes, plugins, performance optimization.</div>
+              </div>
+            </div>
+
+            <div class="service">
+              <div class="icon">G</div>
+              <div>
+                <strong id="svc2-title">Google Web & Landing Pages</strong>
+                <div class="muted" id="svc2-desc">Fast, responsive microsites built with modern practices.</div>
+              </div>
+            </div>
+
+            <div class="service">
+              <div class="icon">✂</div>
+              <div>
+                <strong id="svc3-title">Costume & Accessories</strong>
+                <div class="muted" id="svc3-desc">Bespoke costume orders, props, repairs, and small-batch accessories.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-big fade-up" data-i=4>
+          <h3 id="testi-title">What I bring</h3>
+          <ul style="margin:10px 0 0 18px;color:var(--muted)">
+            <li id="t1">Practical experience building client sites.</li>
+            <li id="t2">Attention to detail from costume making applied to UI & pixel work.</li>
+            <li id="t3">Fast learner — committed to continuous improvement.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section style="margin-top:22px">
+        <h3 id="projects-title">Selected projects</h3>
+        <div class="projects" id="projects">
+          <article class="project" data-name="Portfolio Site">
+            <h4>Portfolio Site</h4>
+            <p class="muted">A fast portfolio built with modern JS & static hosting.</p>
+            <div style="margin-top:8px"><button class="btn" onclick="openProjectModal(0)">Open</button></div>
+          </article>
+
+          <article class="project" data-name="Shopify Theme">
+            <h4>Costume Shop Theme</h4>
+            <p class="muted">Custom theme adapted for costume & props shop.</p>
+            <div style="margin-top:8px"><button class="btn" onclick="openProjectModal(1)">Open</button></div>
+          </article>
+
+          <article class="project" data-name="WordPress Build">
+            <h4>WordPress for Local Studio</h4>
+            <p class="muted">CMS, booking form, and gallery.</p>
+            <div style="margin-top:8px"><button class="btn" onclick="openProjectModal(2)">Open</button></div>
+          </article>
+
+          <article class="project" data-name="Google Web Page">
+            <h4>Google Web Landing</h4>
+            <p class="muted">Microsite built for seasonal promotions.</p>
+            <div style="margin-top:8px"><button class="btn" onclick="openProjectModal(3)">Open</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section style="margin-top:22px" class="card-big">
+        <h3 id="contact-title">Contact</h3>
+        <p class="muted" id="contact-desc">Want to work together? Send a short message — I reply fast.</p>
+        <form id="contact-form" onsubmit="sendForm(event)">
+          <input id="inp-name" placeholder="Your name" required />
+          <input id="inp-email" placeholder="Email" type="email" required />
+          <textarea id="inp-msg" rows="4" placeholder="Message" required></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="button" class="btn" onclick="fillDemo()">Fill demo</button>
+            <button type="submit" class="btn primary">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        <div class="muted">© <span id="year"></span> — <span id="footer-name">Your Name</span>. All rights reserved.</div>
+        <div class="muted">Made with ❤️ — WordPress • Google Web • Tailoring</div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Project modal (simple) -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+    <div style="width:90%;max-width:720px;background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong id="modal-title">Project</strong>
+        <button class="btn" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-body" style="color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- content dictionary for EN / ID ---
+    const LANG = {
+      en: {
+        brandName: 'Novika Sari Dwi Cahyani',
+        brandRole: 'Full‑Stack Developer • Fashion Entrepreneur',
+        eyebrow: 'Hi, I build delightful web experiences',
+        headline: 'Vika — aspiring full‑stack developer & fashion entrepreneur',
+        heroDesc: 'I create fast, accessible websites (WordPress & Google Web), and I run a small fashion business selling costumes and accessories. I\'m currently learning modern full‑stack development.',
+        statTitle: 'Available for freelance & part‑time work',
+        statDesc: 'Specializing in WordPress builds, Google Web Designer pages, and bespoke costume orders.',
+        aboutTitle: 'About me',
+        aboutDesc: 'I\'m learning full‑stack development — focusing on JavaScript, Node, and modern front‑end frameworks. I build WordPress sites, create Google Web pages, and run a small costume business producing high‑quality costumes & accessories.',
+        servicesTitle: 'Services',
+        svc1Title: 'WordPress Development',
+        svc1Desc: 'Custom themes, plugins, performance optimization.',
+        svc2Title: 'Google Web & Landing Pages',
+        svc2Desc: 'Fast, responsive microsites built with modern practices.',
+        svc3Title: 'Costume & Accessories',
+        svc3Desc: 'Bespoke costume orders, props, repairs, and small-batch accessories.',
+        testiTitle: 'What I bring',
+        projectsTitle: 'Selected projects',
+        contactTitle: 'Contact',
+        contactDesc: 'Want to work together? Send a short message — I reply fast.'
+      },
+      id: {
+        brandName: 'Novika Sari Dwi Cahyani',
+        brandRole: 'Full‑Stack Developer • Desainer Kostum',
+        eyebrow: 'Halo, saya membuat pengalaman web yang menyenangkan',
+        headline: 'Vika — calon full‑stack developer & pengusaha kostum',
+        heroDesc: 'Saya membuat website cepat dan dapat diakses (WordPress & Google Web), dan menjalankan usaha fashion kecil yang menjual kostum serta perintilannya. Saat ini saya sedang belajar pengembangan full‑stack modern.',
+        statTitle: 'Tersedia untuk freelance & paruh waktu',
+        statDesc: 'Spesialisasi: pembuatan WordPress, halaman Google Web, dan pesanan kostum custom.',
+        aboutTitle: 'Tentang saya',
+        aboutDesc: 'Saya sedang belajar full‑stack development — fokus pada JavaScript, Node, dan framework front‑end modern. Saya membangun situs WordPress, membuat halaman Google Web, dan menjalankan usaha kostum kecil yang memproduksi kostum & aksesoris berkualitas.',
+        servicesTitle: 'Layanan',
+        svc1Title: 'Pengembangan WordPress',
+        svc1Desc: 'Tema custom, plugin, optimasi performa.',
+        svc2Title: 'Google Web & Halaman Landing',
+        svc2Desc: 'Microsite cepat dan responsif dengan praktik modern.',
+        svc3Title: 'Kostum & Aksesoris',
+        svc3Desc: 'Pesanan kostum custom, properti, perbaikan, dan aksesoris produksi kecil.',
+        testiTitle: 'Yang saya tawarkan',
+        projectsTitle: 'Proyek pilihan',
+        contactTitle: 'Kontak',
+        contactDesc: 'Ingin bekerja sama? Kirim pesan singkat — saya membalas cepat.'
+      }
+    };
+
+    // initialize
+    const yearEl = document.getElementById('year'); yearEl.textContent = new Date().getFullYear();
+    const langButtons = document.querySelectorAll('.lang-switch button');
+    let currentLang = 'en';
+
+    function setLang(l){
+      const d = LANG[l];
+      document.getElementById('brand-name').textContent = d.brandName;
+      document.getElementById('brand-role').textContent = d.brandRole;
+      document.getElementById('eyebrow').textContent = d.eyebrow;
+      document.getElementById('headline').textContent = d.headline;
+      document.getElementById('hero-desc').textContent = d.heroDesc;
+      document.getElementById('stat-title').textContent = d.statTitle;
+      document.getElementById('stat-desc').textContent = d.statDesc;
+      document.getElementById('about-title').textContent = d.aboutTitle;
+      document.getElementById('about-desc').textContent = d.aboutDesc;
+      document.getElementById('services-title').textContent = d.servicesTitle;
+      document.getElementById('svc1-title').textContent = d.svc1Title;
+      document.getElementById('svc1-desc').textContent = d.svc1Desc;
+      document.getElementById('svc2-title').textContent = d.svc2Title;
+      document.getElementById('svc2-desc').textContent = d.svc2Desc;
+      document.getElementById('svc3-title').textContent = d.svc3Title;
+      document.getElementById('svc3-desc').textContent = d.svc3Desc;
+      document.getElementById('testi-title').textContent = d.testiTitle;
+      document.getElementById('projects-title').textContent = d.projectsTitle;
+      document.getElementById('contact-title').textContent = d.contactTitle;
+      document.getElementById('contact-desc').textContent = d.contactDesc;
+      document.getElementById('preview-meta').textContent = d.brandRole;
+      document.getElementById('footer-name').textContent = d.brandName;
+
+      // update active state
+      langButtons.forEach(b=>b.classList.toggle('active', b.dataset.lang===l));
+      currentLang = l;
+    }
+
+    document.getElementById('btn-en').addEventListener('click', ()=>setLang('en'));
+    document.getElementById('btn-id').addEventListener('click', ()=>setLang('id'));
+
+    // Simple reveal on scroll
+    const io = new IntersectionObserver((items)=>{
+      items.forEach(it=>{
+        if(it.isIntersecting){ it.target.classList.add('inview') }
+      })
+    },{threshold:0.06});
+    document.querySelectorAll('.fade-up').forEach(n=>io.observe(n));
+
+    // Projects modal data
+    const projectsData = [
+      {title:'Portfolio Site', body:'A fast static portfolio using modern JS, optimized for performance and accessibility. (Replace this text with real project details and a live link.)'},
+      {title:'Costume Shop Theme', body:'Custom theme tailored to costume & props e-commerce with gallery and simple checkout flow.'},
+      {title:'WordPress for Local Studio', body:'Client site with CMS-driven pages, booking form, and gallery for portfolio.'},
+      {title:'Google Web Landing', body:'Seasonal landing page built for promotions and newsletter capture.'}
+    ];
+
+    function openProjectModal(i){
+      document.getElementById('modal-title').textContent = projectsData[i].title;
+      document.getElementById('modal-body').textContent = projectsData[i].body;
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal(){ document.getElementById('modal').style.display = 'none' }
+
+    // contact behavior (fake send — progressive enhancement friendly)
+    function sendForm(e){
+      e.preventDefault();
+      const name = document.getElementById('inp-name').value;
+      const email = document.getElementById('inp-email').value;
+      const msg = document.getElementById('inp-msg').value;
+      // here you'd wire to an API or email provider. we simulate success.
+      alert('Thanks '+name+' — your message has been received. (Demo)');
+      e.target.reset();
+    }
+
+    function fillDemo(){
+      document.getElementById('inp-name').value = 'Jane Doe';
+      document.getElementById('inp-email').value = 'jane@example.com';
+      document.getElementById('inp-msg').value = 'Hi! I\'m interested in a freelance WordPress project.';
+    }
+
+    // quick actions
+    document.getElementById('open-projects').addEventListener('click', ()=>{
+      document.getElementById('projects').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    document.getElementById('btn-contact').addEventListener('click', ()=>{
+      document.getElementById('inp-name').focus();
+      document.getElementById('contact-desc').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    document.getElementById('btn-resume').addEventListener('click', ()=>{
+      alert('Add a link to your resume PDF by editing the button action in the HTML.');
+    });
+
+    // small accessibility tweak: allow language switch via keyboard
+    langButtons.forEach(b=>b.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' ') b.click() }))
+
+    // set initial language
+    setLang('en');
+
+    // keyboard shortcut: press "l" to toggle language (handy demo)
+    window.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase()==='l'){ setLang(currentLang==='en'?'id':'en') } })
+  </script>
+</body>
+</html>
